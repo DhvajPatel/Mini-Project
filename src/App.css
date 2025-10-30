@@ -1,0 +1,291 @@
+/* ===============================
+   E-Commerce Sentiment Dashboard
+   Styling by Dhvaj A. Patel & Tanish More
+   =============================== */
+
+/* ===============================
+   Theme Variables
+   =============================== */
+:root {
+  --bg: linear-gradient(to bottom right, #f8fafc, #eef2ff);
+  --text: #1f2937;
+  --card-bg: white;
+  --card-text: white;
+  --card-gradient: linear-gradient(135deg, rgb(235, 178, 34), rgb(236, 31, 120));
+  --insight-gradient: linear-gradient(90deg, #2780ed, #cc0c92);
+}
+
+[data-theme="dark"] {
+  --bg: linear-gradient(to bottom right, #0f172a, #1e293b);
+  --text: #f8fafc;
+  --card-bg: #1e293b;
+  --card-text: #facc15;
+  --card-gradient: linear-gradient(135deg, #1e3a8a, #9333ea);
+  --insight-gradient: linear-gradient(90deg, #0ea5e9, #7e22ce);
+}
+
+/* ===============================
+   Global Styles
+   =============================== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ===============================
+   Dashboard Container
+   =============================== */
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* ===============================
+   Header (Now Centered)
+   =============================== */
+header {
+  display: flex;
+  justify-content: center; /* ✅ Center the whole header */
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  text-align: center;
+  gap: 20px;
+  position: relative;
+}
+
+/* Header Title */
+header h1 {
+  font-size: 2.2rem;
+  color: var(--text); /* ✅ Black in light mode, white in dark mode */
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Subtitle */
+header p {
+  color: var(--text);
+  font-size: 1.1rem;
+  margin: 5px 0 0;
+}
+
+/* ✅ Theme Toggle moved to top-right corner of header */
+.theme-toggle-container {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ===============================
+   Theme Toggle Switch
+   =============================== */
+.theme-switch {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-label {
+  position: relative;
+  width: 60px;
+  height: 30px;
+  background: linear-gradient(90deg, #4f46e5, #38bdf8);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-label:hover {
+  transform: scale(1.1);
+  background: linear-gradient(90deg, #6366f1, #06b6d4);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  height: 24px;
+  width: 24px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.theme-switch:checked + .toggle-label .toggle-thumb {
+  transform: translateX(30px);
+  background: #facc15;
+}
+
+/* ===============================
+   KPI Cards
+   =============================== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.card {
+  background: var(--card-gradient);
+  color: var(--card-text);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.card h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.card p {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+/* ===============================
+   Charts
+   =============================== */
+.chart {
+  margin-bottom: 50px;
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: background 0.3s ease, box-shadow 0.2s ease;
+}
+
+.chart h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  color: var(--text);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.chart:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* ✅ Pie Chart Tooltip fix (light always white background, black text) */
+.recharts-tooltip-wrapper {
+  background: white !important;
+  color: black !important;
+  border-radius: 6px;
+  padding: 8px 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.recharts-pie-sector {
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+}
+
+/* ===============================
+   Insights Section
+   =============================== */
+.insights {
+  background: var(--insight-gradient);
+  color: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.insights h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.insights ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.insights li {
+  font-size: 1.1rem;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.insights li:last-child {
+  border-bottom: none;
+}
+
+/* ===============================
+   Footer & Credits
+   =============================== */
+footer {
+  text-align: center;
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 2px solid #e5e7eb;
+  color: var(--text);
+  font-size: 14px;
+}
+
+footer .creators {
+  margin-top: 8px;
+  font-weight: 500;
+  background: linear-gradient(90deg, #4f46e5, #06b6d4);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+footer .creators strong {
+  color: #1e3a8a;
+}
+
+/* ===============================
+   Responsive Design
+   =============================== */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  .theme-toggle-container {
+    position: static;
+    transform: none;
+    margin-top: 10px;
+  }
+
+  .card p {
+    font-size: 1.4rem;
+  }
+
+  .chart h2 {
+    font-size: 1.2rem;
+  }
+}

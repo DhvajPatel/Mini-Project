@@ -1,0 +1,62 @@
+[
+  {
+    "Category": "boAt Rockerz 255",
+    "negative": 904,
+    "positive": 1606,
+    "overall_sentiment": 702
+  },
+  {
+    "Category": "Flybot Beat",
+    "negative": 4,
+    "positive": 10,
+    "overall_sentiment": 6
+  },
+  {
+    "Category": "Flybot Boom",
+    "negative": 5,
+    "positive": 38,
+    "overall_sentiment": 33
+  },
+  {
+    "Category": "Flybot Wave",
+    "negative": 23,
+    "positive": 60,
+    "overall_sentiment": 37
+  },
+  {
+    "Category": "JBL T110BT",
+    "negative": 412,
+    "positive": 467,
+    "overall_sentiment": 55
+  },
+  {
+    "Category": "JBL T205BT",
+    "negative": 295,
+    "positive": 382,
+    "overall_sentiment": 87
+  },
+  {
+    "Category": "PTron Intunes",
+    "negative": 38,
+    "positive": 75,
+    "overall_sentiment": 37
+  },
+  {
+    "Category": "Samsung EO-BG950CBEIN",
+    "negative": 36,
+    "positive": 83,
+    "overall_sentiment": 47
+  },
+  {
+    "Category": "Sennheiser CX 6.0BT",
+    "negative": 617,
+    "positive": 1855,
+    "overall_sentiment": 1238
+  },
+  {
+    "Category": "Skullcandy S2PGHW-174",
+    "negative": 44,
+    "positive": 61,
+    "overall_sentiment": 17
+  }
+]
